@@ -1,3 +1,3 @@
-idf_component_register(SRCS "src/ads1299_driver.c"
+idf_component_register(SRCS "ads1299.c"
                     INCLUDE_DIRS "include"
                     REQUIRES "")

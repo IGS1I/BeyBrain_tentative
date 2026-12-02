@@ -15,6 +15,9 @@ QueueHandle_t      eeg_queue;
 SemaphoreHandle_t  drdy_semaphore;
 
 void app_main(void) {
+
+    esp_task_wdt_init(); // Initialize Watchdog Timer
+
     // 1. Create Binary Semaphore for DRDY Interrupt
     drdy_semaphore = xSemaphoreCreateBinary();
 
@@ -42,4 +45,28 @@ void app_main(void) {
         NULL,
         1                   // Core 1
     );
+
+    // 5. Pin Button Polling Task to CORE 1
+    xTaskCreatePinnedToCore(
+        vTask_Button_Poll,
+        "Button_Poll",
+        2048,               // Stack size
+        NULL,
+        5,                  // Lower Priority
+        NULL,
+        1                   // Core 1
+    );
+
+    // 6. Pin LED Blinking Task to CORE 1
+    xTaskCreatePinnedToCore(
+        vTask_LED_Blink,
+        "LED_Blink",
+        1024,               // Stack size
+        NULL,
+        1,                  // Lowest Priority
+        NULL,
+        1                   // Core 1
+    );
+
+    // ML Inference Task (Optional, can be added later)
 }
