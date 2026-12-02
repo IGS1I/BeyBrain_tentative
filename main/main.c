@@ -3,6 +3,8 @@
 #include "freertos/task.h"
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
+#include "esp_task_wdt.h"
+#include "ads1299.h"
 
 // Sample Struct Definition (36 bytes total)
 typedef struct {
