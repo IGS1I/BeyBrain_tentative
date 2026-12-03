@@ -4,7 +4,7 @@ import time
 import tkinter as tk
 import serial
 
-PORT = "dev/ttyACM0"
+PORT = "/dev/ttyACM0"
 BAUD = 115200
 
 GRID = [
@@ -59,7 +59,7 @@ class P300SpellerApp:
                 self.labels[stim_id - 7][c].config(fg=fg, bg=bg)
         elif 7 <= stim_id <= 12:
             for r in range(6):
-                self.labels[r][stim_id = 7].config(fg=fg, bg=bg)
+                self.labels[r][stim_id - 7].config(fg=fg, bg=bg)
 
     def run_trial(self):
         if self.char_idx >= len(self.target_word):
@@ -106,8 +106,8 @@ class P300SpellerApp:
         step(0)
 
 if __name__ == "__main__":
-    ser = serial.Serial(PORT, BAUD, timeour=0.05)
+    ser = serial.Serial(PORT, BAUD, timeout=0.05)
     time.sleep(1.5)
-    root = tk.TK()
+    root = tk.Tk()
     app = P300SpellerApp(root, ser)
     root.mainloop()
