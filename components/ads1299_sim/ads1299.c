@@ -18,19 +18,21 @@ static const char *TAG = "ads1299";
 static uint32_t s_sample_counter = 0;  // Global sample index for tracking the number of samples taken
 static volatile uint8_t s_active_stimulus = 0;  // Global flag for tracking the active stimulus
 static volatile bool s_active_is_target = false;  // Global flag for tracking if the active stimulus is a target
-static volatile int_32_t s_samples_since_flash = -1;  // Global counter for tracking the number of samples since the last flash
+static volatile int32_t s_samples_since_flash = -1;  // Global counter for tracking the number of samples since the last flash
 
 /********* Function Implementations *********/
 
 void ads_1299_sim_init(void) {
     s_sample_counter = 0;
     s_samples_since_flash = -1;
+    ESP_LOGI(TAG, "ADS Sim values Initialized!");
 }
 
 void ads1299_sim_trigger_flash(uint8_t stimulus_id, bool is_target) {
     s_active_stimulus = stimulus_id;
     s_active_is_target = is_target;
     s_samples_since_flash = 0;  // Reset the counter when a flash is triggered
+    ESP_LOGI(TAG, "Flash Triggered!");
 }
 
 void ads1299_sim_read_frame(ads1299_frame_t *output_sample) {

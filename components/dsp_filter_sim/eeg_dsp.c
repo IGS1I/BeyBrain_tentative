@@ -3,7 +3,7 @@
 #include "esp_dsp.h" // Espressif DSP Library header
 #include "eeg_dsp.h" // custom component header
 
-static const char *TAG = "DSP"
+static const char *TAG = "DSP";
 
 /**************** Structure Definitions ****************/
 
