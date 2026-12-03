@@ -45,7 +45,7 @@ p300_result_t p300_classifier_infer(const p300_epoch_t *epoch) {
 
     int64_t t1 = esp_timer_get_time();
 
-    p300_results_t result = {
+    p300_result_t result = {
         .stimulus_id = epoch->stimulus_id,
         .probability = probability,
         .predicted_p300 = (probability >= 0.65f),

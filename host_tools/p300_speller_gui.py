@@ -29,18 +29,18 @@ class P300SpellerApp:
         self.scores = {i: 0.0 for i in range (1, 13)} # 1..6 rows, 7..12 columns
 
         self.status_var = tk.StringVar(value=f"Target: {self.target_word} | Spelled: ")
-        tk.Label(root, textvariable=self.status_var, font=("Consolas", 16, "bold"), fg="#00FF88", bg="121212").pack(pady=10)
+        tk.Label(root, textvariable=self.status_var, font=("TkFixedFont", 16, "bold"), fg="#00FF88", bg="#121212").pack(pady=10)
 
         self.grid_frame = tk.Frame(root, bg="#121212")
         self.grid_frame.pack(padx=20, pady=10)
         self.labels = [[None]*6 for _ in range(6)]
         for r in range(6):
             for c in range(6):
-                label = tk.Label(self.grid_frame, text=GRID[r][c], width=4, height=2, font=("Consolas", 20, "bold"), fg="#555555", bg="#1E1E1E")
+                label = tk.Label(self.grid_frame, text=GRID[r][c], width=4, height=2, font=("TkFixedFont", 20, "bold"), fg="#555555", bg="#1E1E1E")
                 label.grid(row=r, column=c, padx=4, pady=4)
                 self.labels[r][c] = label
         self.log_var = tk.StringVar(value="Waiting to start...")
-        tk.label(root, textvariable=self.log_var, font=("Consolas", 11), fg="#CCCCCC", bg="#121212").pack(pady=8)
+        tk.label(root, textvariable=self.log_var, font=("TkFixedFont", 11), fg="#CCCCCC", bg="#121212").pack(pady=8)
 
         self.root.after(10000, self.run_trial)
 

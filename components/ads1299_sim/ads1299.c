@@ -22,7 +22,7 @@ static volatile int32_t s_samples_since_flash = -1;  // Global counter for track
 
 /********* Function Implementations *********/
 
-void ads_1299_sim_init(void) {
+void ads1299_sim_init(void) {
     s_sample_counter = 0;
     s_samples_since_flash = -1;
     ESP_LOGI(TAG, "ADS Sim values Initialized!");

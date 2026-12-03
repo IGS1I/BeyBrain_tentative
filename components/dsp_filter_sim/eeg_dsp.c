@@ -19,14 +19,14 @@ static float s_bandpassfilter_delay[ADS1299_NUM_CHANNELS][2];
 
 /**************** Function Implementations ****************/
 
-void egg_dsp_init(void) {
+void eeg_dsp_init(void) {
     memset(s_notch_delay, 0, sizeof(s_notch_delay));
     memset(s_bandpassfilter_delay, 0, sizeof(s_bandpassfilter_delay));
 
     // Normalize frequency f = f_hz / fs_hz (Fs = 250Hz)
 
     // 1. 60Hz Notch Filter (f = 60/250 = 0.24, Q = 15.0)
-    dsps_biquad_gen_notch_f32(s_notch_coefficients, 60.0f / 250.0f, 15.0f);
+    dsps_biquad_gen_notch_f32(s_notch_coefficients, 60.0f / 250.0f, -40.0f, 15.0f);
 
     // 2. Bandpass filter centered around 10Hz (f = 10/250 = 0.04, Q = 0.707)
     dsps_biquad_gen_bpf_f32(s_bandpassfilter_coefficients, 10.0f / 250.0f, 0.707f);
@@ -34,7 +34,7 @@ void egg_dsp_init(void) {
     ESP_LOGI(TAG, "Biquad Filtering Initialized1!");
 }
 
-void egg_dsp_process_sample_block(float ch_data[ADS1299_NUM_CHANNELS][150]) {
+void eeg_dsp_process_sample_block(float ch_data[ADS1299_NUM_CHANNELS][150]) {
     float temp_buffer[150];
     for (int ch = 0; ch < ADS1299_NUM_CHANNELS; ch++) {
         // Stage 1: 60 Hz Notch (in-place or into temp_buffer)

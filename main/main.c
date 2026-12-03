@@ -11,7 +11,7 @@
 #include "p300_classifier.h"
 #include "trie_engine.h"
 
-statoc cont char *TAG = "BEYBRAIN_DEMO";
+static const char *TAG = "BEYBRAIN_DEMO";
 
 /*********************** Definitions *********************/
 
@@ -46,9 +46,9 @@ static void host_cmd_task(void *pvParameters) {
             if (ch == '\n' || ch == '\r') {
                 line[position] = '\0';
                 int stim = 0, target = 0;
-                if (sscanf(line, "F,&d,&d", &stim, &target) == 2 && stim >= 1 && stim <= 12) {
-                    flash_command_t command = { .stim_id = (uint8_t)stim, .is_target = (target != 0) };
-                    xQueueSend(s_flash_queue, &command, 0)
+                if (sscanf(line, "F,%d,%d", &stim, &target) == 2 && stim >= 1 && stim <= 12) {
+                    flash_command_t command = { .stimulation_id = (uint8_t)stim, .is_target = (target != 0) };
+                    xQueueSend(s_flash_queue, &command, 0);
                 }
                 position = 0;
             }
@@ -89,7 +89,7 @@ static void ads_acquisition_task(void *pvParameters) {
         ads1299_sim_read_frame(&frame);
 
         if (capturing) {
-            for (int ch = 0; < ch < ADS1299_NUM_CHANNELS; ch++) {
+            for (int ch = 0; ch < ADS1299_NUM_CHANNELS; ch++) {
                 current_epoch.samples[ch][capture_index] = frame.uv[ch];
             }
             capture_index++;
