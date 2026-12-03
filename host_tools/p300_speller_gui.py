@@ -13,7 +13,7 @@ GRID = [
     ["M", "N", "O", "P", "Q", "R"],
     ["S", "T", "U", "V", "W", "X"],
     ["Y", "Z", "1", "2", "3", "4"],
-    ["6", "7", "8", "9", "0"],
+    ["5", "6", "7", "8", "9", "_"],
 ]
 
 class P300SpellerApp:
@@ -40,7 +40,7 @@ class P300SpellerApp:
                 label.grid(row=r, column=c, padx=4, pady=4)
                 self.labels[r][c] = label
         self.log_var = tk.StringVar(value="Waiting to start...")
-        tk.label(root, textvariable=self.log_var, font=("TkFixedFont", 11), fg="#CCCCCC", bg="#121212").pack(pady=8)
+        tk.Label(root, textvariable=self.log_var, font=("TkFixedFont", 11), fg="#CCCCCC", bg="#121212").pack(pady=8)
 
         self.root.after(10000, self.run_trial)
 
@@ -51,7 +51,7 @@ class P300SpellerApp:
                     return r + 1, c+ 7
         return 1, 7
 
-    def highlight_sim(self, stim_id, active):
+    def highlight_stim(self, stim_id, active):
         fg="#FFFFFF" if active else "#555555"
         bg = "#2B5B84" if active else "#1E1E1E"
         if 1 <= stim_id <= 6:
@@ -62,7 +62,7 @@ class P300SpellerApp:
                 self.labels[r][stim_id - 7].config(fg=fg, bg=bg)
 
     def run_trial(self):
-        if self.char_idx >= len(self.target_word):
+        if self.char_index >= len(self.target_word):
             self.log_var.set("Sequence Complete!")
             return
 
@@ -94,7 +94,7 @@ class P300SpellerApp:
 
                 # Read back any inference JSON lines from ESP32
                 while self.ser.in_waiting:
-                    line = self.ser.readline().decode(error="ignore").strip()
+                    line = self.ser.readline().decode(errors="ignore").strip()
                     if line.startswith("{"):
                         data = json.loads(line)
                         self.scores[data["stim"]] += data["prob"]

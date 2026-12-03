@@ -32,7 +32,6 @@ void ads1299_sim_trigger_flash(uint8_t stimulus_id, bool is_target) {
     s_active_stimulus = stimulus_id;
     s_active_is_target = is_target;
     s_samples_since_flash = 0;  // Reset the counter when a flash is triggered
-    ESP_LOGI(TAG, "Flash Triggered!");
 }
 
 void ads1299_sim_read_frame(ads1299_frame_t *output_sample) {
