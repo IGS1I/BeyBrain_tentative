@@ -1,3 +1,7 @@
+// components/ads1299_sim/ads1299.c
+// Handles creating smoke data for ML model to classify, including te 24-bit stream
+// from brain waves and the signal from P300 speller keyboard, and more.
+
 #include <math.h>
 #include <string.h>
 #include "esp_log.h"
@@ -29,7 +33,7 @@ void ads1299_sim_trigger_flash(uint8_t stimulus_id, bool is_target) {
     s_samples_since_flash = 0;  // Reset the counter when a flash is triggered
 }
 
-void ads1299_sim_read_frame(ads1299_sample_t *output_sample) {
+void ads1299_sim_read_frame(ads1299_frame_t *output_sample) {
     // Simulate reading a frame of data from the ADS1299
 
     float t = (float)s_sample_counter / (float)ADS1299_SAMPLE_RATE_HZ;  // Time in seconds based on sample index and sample rate
@@ -67,8 +71,4 @@ void ads1299_sim_read_frame(ads1299_sample_t *output_sample) {
         }
     }
     s_sample_counter++;  // Increment the global sample counter
-}
-
-void ads1299_sampler_task (void *pvParameters) {
-
 }

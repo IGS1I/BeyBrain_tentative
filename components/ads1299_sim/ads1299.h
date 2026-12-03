@@ -13,7 +13,7 @@ typedef struct{
     bool is_target_flash; // 1 byte - Ground-truth flag for smoke-test verfication
     int32_t raw_data_counts[ADS1299_NUM_CHANNELS];  // 8 channels * 3 bytes each = 24 bytes
     float uv[ADS1299_NUM_CHANNELS];  // Converted microvolts (8 channels * 4 bytes each = 32 bytes)
-} ads1299_sample_t;
+} ads1299_frame_t;
 
 /************ Function Prototypes ************/
 
@@ -21,7 +21,4 @@ void ads1299_sim_init(void);
 
 void ads1299_sim_trigger_flash(uint8_t stimulus_id, bool is_target);
 
-void ads1299_sim_read_frame(ads1299_sample_t *output_sample);
-
-/** @brief Task to sample ADS1299 data */
-void ads1299_sampler_task(void *pvParameters);
+void ads1299_sim_read_frame(ads1299_frame_t *output_sample);
