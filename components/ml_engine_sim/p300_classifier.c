@@ -1,6 +1,7 @@
 #include <math.h>
 #include "p300_classifier.h"
 #include "esp_timer.h"
+#include "esp_dsp.h"
 
 // Spatial weights emphasizing central/parietal channels (Cz, Pz, P3, P4)
 static const float k_spatial_weights[ADS1299_NUM_CHANNELS] = {
